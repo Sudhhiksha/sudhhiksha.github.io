@@ -49,6 +49,6 @@ function fin(){if(++done<els.length)return;
   setTimeout(function(){ag.forEach(function(a,i){setTimeout(function(){var r=a.el.getBoundingClientRect();var x=r.left<W/2?-160:W+60;go(a,x,r.top+(Math.random()-.5)*120);a.el.style.opacity=0},i*30)});
     setTimeout(function(){sw.remove()},600)},120)}
 }
-var w0=performance.now();(function wait(){var L=document.querySelector('.fs-load');if((!L||L.classList.contains('out'))||performance.now()-w0>5000){setTimeout(run,L?60:0)}else setTimeout(wait,60)})();
-setTimeout(function(){els.forEach(reveal);if(sw&&sw.isConnected)sw.remove();[].forEach.call(document.querySelectorAll('.hb-box'),function(b){b.remove()})},6000);
+var w0=performance.now();(function wait(){var L=document.querySelector('.fs-load');if((!L||L.classList.contains('out'))||(!L.classList.contains('gate')&&performance.now()-(window.__gateEnd||w0)>5000)){setTimeout(run,L?60:0)}else setTimeout(wait,60)})();
+(function safe(){if(document.querySelector('.fs-load.gate')){setTimeout(safe,400);return}setTimeout(function(){els.forEach(reveal);if(sw&&sw.isConnected)sw.remove();[].forEach.call(document.querySelectorAll('.hb-box'),function(b){b.remove()})},6000)})();
 })();
